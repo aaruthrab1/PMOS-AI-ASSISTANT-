@@ -4,17 +4,19 @@ import { lsGet, lsSet } from '../hooks/useLocalStorage.js';
 const GlobalContext = createContext(null);
 
 export function GlobalProvider({ children }) {
-  // Theme
-  const [theme, setThemeState] = useState(() => {
-    const stored = lsGet('theme', null);
-    if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  // Theme — always light on first launch; dark only if user explicitly chose it
+  const [theme, setThemeState] = useState(() => lsGet('theme', 'light'));
+
+  // Onboarding (first launch)
+  const [onboardingCompleted, setOnboardingCompletedState] = useState(
+    () => lsGet('onboardingCompleted', false)
+  );
 
   // Settings
   const [simpleLanguage, setSimpleLanguageState] = useState(() => lsGet('simpleLanguage', false));
   const [userRegion, setUserRegionState] = useState(() => lsGet('userRegion', 'north'));
   const [userName, setUserNameState] = useState(() => lsGet('userName', ''));
+  const [userAgeRange, setUserAgeRangeState] = useState(() => lsGet('userAgeRange', ''));
 
   // Quiz
   const [quizResult, setQuizResultState] = useState(() => lsGet('quizResult', null));
@@ -33,11 +35,14 @@ export function GlobalProvider({ children }) {
   // Chat
   const [chatHistory, setChatHistoryState] = useState(() => lsGet('chatHistory', []));
 
-  // Myth scores
-  const [mythScores, setMythScoresState] = useState(() => lsGet('mythScores', { attempts: [], lastScore: null }));
+  // Myth deck last result (score persistence)
+  const [mythDeckResult, setMythDeckResultState] = useState(() => lsGet('mythDeckResult', null));
 
   // Weekly insight cache
   const [weeklyInsightCache, setWeeklyInsightCacheState] = useState(() => lsGet('weeklyInsightCache', null));
+
+  // Tracker pattern insights (mood + correlations)
+  const [trackerInsights, setTrackerInsightsState] = useState(() => lsGet('trackerInsights', null));
 
   // ===== Persist-on-change helpers =====
   const setTheme = useCallback((val) => {
@@ -59,6 +64,16 @@ export function GlobalProvider({ children }) {
   const setUserName = useCallback((val) => {
     setUserNameState(val);
     lsSet('userName', val);
+  }, []);
+
+  const setUserAgeRange = useCallback((val) => {
+    setUserAgeRangeState(val);
+    lsSet('userAgeRange', val);
+  }, []);
+
+  const completeOnboarding = useCallback(() => {
+    setOnboardingCompletedState(true);
+    lsSet('onboardingCompleted', true);
   }, []);
 
   const setQuizResult = useCallback((val) => {
@@ -114,15 +129,20 @@ export function GlobalProvider({ children }) {
     lsSet('chatHistory', next);
   }, [chatHistory]);
 
-  const setMythScores = useCallback((val) => {
-    const next = typeof val === 'function' ? val(mythScores) : val;
-    setMythScoresState(next);
-    lsSet('mythScores', next);
-  }, [mythScores]);
+  const setMythDeckResult = useCallback((val) => {
+    const next = typeof val === 'function' ? val(mythDeckResult) : val;
+    setMythDeckResultState(next);
+    lsSet('mythDeckResult', next);
+  }, [mythDeckResult]);
 
   const setWeeklyInsightCache = useCallback((val) => {
     setWeeklyInsightCacheState(val);
     lsSet('weeklyInsightCache', val);
+  }, []);
+
+  const setTrackerInsights = useCallback((val) => {
+    setTrackerInsightsState(val);
+    lsSet('trackerInsights', val);
   }, []);
 
   // Apply theme to html on mount
@@ -134,9 +154,11 @@ export function GlobalProvider({ children }) {
 
   const value = {
     theme, setTheme,
+    onboardingCompleted, completeOnboarding,
     simpleLanguage, setSimpleLanguage,
     userRegion, setUserRegion,
     userName, setUserName,
+    userAgeRange, setUserAgeRange,
     quizResult, setQuizResult,
     periodLogs, setPeriodLogs,
     sleepLogs, setSleepLogs,
@@ -146,8 +168,9 @@ export function GlobalProvider({ children }) {
     androgenLogs, setAndrogenLogs,
     journeySteps, setJourneySteps,
     chatHistory, setChatHistory,
-    mythScores, setMythScores,
+    mythDeckResult, setMythDeckResult,
     weeklyInsightCache, setWeeklyInsightCache,
+    trackerInsights, setTrackerInsights,
   };
 
   return (

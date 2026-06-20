@@ -8,11 +8,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        'violet-brand': 'var(--violet-500)',
-        'violet-light': 'var(--violet-400)',
-        'violet-subtle': 'var(--violet-100)',
+        'brand-rose': 'var(--brand-rose)',
+        'brand-blush': 'var(--brand-blush-mid)',
+        'lavender-brand': 'var(--lavender-500)',
+        'lavender-light': 'var(--lavender-400)',
+        'lavender-subtle': 'var(--lavender-100)',
         'rose-brand': 'var(--rose-400)',
         'rose-subtle': 'var(--rose-100)',
+        'neutral-warm': 'var(--neutral-warm-white)',
+        'neutral-gray': 'var(--neutral-soft-gray)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

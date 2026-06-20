@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-06-20T11:13:20.606Z",
+  "accessibilityScore": 100,
+  "grade": "A",
+  "fontSizeViolations": 0,
+  "fontViolations": [],
+  "tapTargets": {
+    "minHeight44": true,
+    "floatNav": true,
+    "focusVisible": true
+  },
+  "contrast": [
+    {
+      "name": "Primary text on base",
+      "fg": "#1A1225",
+      "bg": "#FFFBFE",
+      "min": 4.5,
+      "ratio": 17.7,
+      "pass": true
+    },
+    {
+      "name": "Secondary text on base",
+      "fg": "#6B5B7A",
+      "bg": "#FFFBFE",
+      "min": 4.5,
+      "ratio": 6.02,
+      "pass": true
+    },
+    {
+      "name": "Tertiary text on base",
+      "fg": "#6D5F7A",
+      "bg": "#FFFBFE",
+      "min": 4.5,
+      "ratio": 5.74,
+      "pass": true
+    },
+    {
+      "name": "Violet interactive on white",
+      "fg": "#7B6EF6",
+      "bg": "#FFFFFF",
+      "min": 3,
+      "ratio": 3.89,
+      "pass": true
+    },
+    {
+      "name": "Risk low text on low bg",
+      "fg": "#1A6B3E",
+      "bg": "#E8F5EF",
+      "min": 4.5,
+      "ratio": 5.83,
+      "pass": true
+    },
+    {
+      "name": "Risk moderate text on moderate bg",
+      "fg": "#8B5500",
+      "bg": "#FFF8EE",
+      "min": 4.5,
+      "ratio": 5.86,
+      "pass": true
+    },
+    {
+      "name": "Risk high text on high bg",
+      "fg": "#8B1A2A",
+      "bg": "#FDEDF0",
+      "min": 4.5,
+      "ratio": 8.14,
+      "pass": true
+    },
+    {
+      "name": "Rose period on rose bg",
+      "fg": "#BE185D",
+      "bg": "#FDE8F5",
+      "min": 4.5,
+      "ratio": 5.19,
+      "pass": true
+    },
+    {
+      "name": "Primary text on dark base",
+      "fg": "#FAF5FF",
+      "bg": "#0F0A14",
+      "min": 4.5,
+      "ratio": 18.22,
+      "pass": true
+    },
+    {
+      "name": "Secondary text on dark base",
+      "fg": "#C4B5D0",
+      "bg": "#0F0A14",
+      "min": 4.5,
+      "ratio": 10.12,
+      "pass": true
+    },
+    {
+      "name": "Risk low text dark",
+      "fg": "#86EFAC",
+      "bg": "#0D3320",
+      "min": 4.5,
+      "ratio": 9.89,
+      "pass": true
+    },
+    {
+      "name": "Risk moderate text dark",
+      "fg": "#FCD34D",
+      "bg": "#3D2800",
+      "min": 4.5,
+      "ratio": 9.7,
+      "pass": true
+    },
+    {
+      "name": "Risk high text dark",
+      "fg": "#FCA5A5",
+      "bg": "#3D0A14",
+      "min": 4.5,
+      "ratio": 8.84,
+      "pass": true
+    },
+    {
+      "name": "Violet interactive dark",
+      "fg": "#9D93FF",
+      "bg": "#1A1020",
+      "min": 3,
+      "ratio": 7.07,
+      "pass": true
+    }
+  ],
+  "contrastPassRate": "14/14",
+  "checks": {
+    "minFont13px": true,
+    "wcagAAContrast": true,
+    "tapTargets44px": true,
+    "keyboardFocus": true,
+    "semanticColors": true,
+    "darkModeRiskTokens": true
+  }
+}

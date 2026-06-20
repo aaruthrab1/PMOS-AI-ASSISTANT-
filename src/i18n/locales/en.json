@@ -1,0 +1,644 @@
+{
+  "app": {
+    "name": "Cyra"
+  },
+  "nav": {
+    "home": "Home",
+    "quiz": "Quiz",
+    "tracker": "Tracker",
+    "androgen": "Androgen Tracker",
+    "care": "Care",
+    "chat": "Chat"
+  },
+  "header": {
+    "titles": {
+      "home": "Cyra Dashboard",
+      "quiz": "Symptom Quiz",
+      "tracker": "Health Tracker",
+      "androgen": "Androgen Check",
+      "care": "Care & Next Steps",
+      "chat": "Talk to Sakhi"
+    },
+    "switchLight": "Switch to light mode",
+    "switchDark": "Switch to dark mode",
+    "settings": "Settings",
+    "language": "Language"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "continue": "Continue →",
+    "close": "Close",
+    "hours": "hours",
+    "saved": "✓ Saved!",
+    "generating": "Generating…",
+    "notLogged": "Not logged",
+    "hide": "Hide",
+    "see": "See",
+    "pattern": "pattern",
+    "day": "Day",
+    "loading": "Loading…"
+  },
+  "disclaimer": "This app is for awareness only. Please consult a doctor for diagnosis.",
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "hi": "Hi {{name}} 👋",
+    "welcomeBack": "Welcome back, {{name}}"
+  },
+  "settings": {
+    "title": "Cyra Settings",
+    "close": "Close settings",
+    "yourName": "Your Name",
+    "namePlaceholder": "Enter your name (optional)",
+    "yourRegion": "Your Region",
+    "simpleLanguage": "Simple language mode",
+    "simpleLanguageDesc": "Replace medical terms with plain language",
+    "toggleSimple": "Toggle simple language mode",
+    "language": "App Language",
+    "languageDesc": "All text and Sakhi replies update instantly",
+    "data": "Data",
+    "resetData": "Reset all health data",
+    "resetConfirm": "This will clear all your logs and quiz results. This cannot be undone.",
+    "resetYes": "Yes, reset everything",
+    "version": "Cyra v1.0 · All data stored locally on your device",
+    "theme": "Appearance",
+    "themeLight": "Light mode",
+    "themeDark": "Dark mode",
+    "toggleTheme": "Toggle theme",
+    "notMedical": "For awareness only. Not a medical device."
+  },
+  "regions": {
+    "north": "North India",
+    "south": "South India",
+    "east": "East India",
+    "west": "West India"
+  },
+  "languages": {
+    "en": "English",
+    "hi": "Hindi",
+    "ta": "Tamil",
+    "te": "Telugu",
+    "kn": "Kannada",
+    "ml": "Malayalam",
+    "bn": "Bengali",
+    "mr": "Marathi",
+    "gu": "Gujarati",
+    "pa": "Punjabi"
+  },
+  "home": {
+    "daySummaryAllDone": "You're all caught up for today — beautiful consistency.",
+    "daySummaryPartial": "Logged {{logged}}. {{remaining}} quick {{logWord}} left for today.",
+    "daySummaryNoQuiz": "Take the quiz to unlock your PMOS snapshot, then log how you feel.",
+    "daySummaryDefault": "Tap a card below to capture how your body feels today.",
+    "logWord_one": "log",
+    "logWord_other": "logs",
+    "cycleTracking": "Cycle tracking",
+    "cycleEmpty": "Log your period to see cycle insights here.",
+    "phaseMenstrual": "Menstrual",
+    "phaseFollicular": "Follicular",
+    "phaseOvulation": "Ovulation window",
+    "phaseLuteal": "Luteal",
+    "phaseDay": "{{phase}} phase · Day {{day}}",
+    "nextPeriod": "Next period ~{{date}} · {{days}}d since last",
+    "daysSinceLast": "{{days}} days since last period",
+    "riskSnapshot": "PMOS Risk Snapshot",
+    "riskEmpty": "Discover patterns linked to PMOS with a gentle 5-minute check-in.",
+    "takeQuiz": "Take the Quiz",
+    "replaceQuiz": "Replace your current quiz result?",
+    "retake": "Retake",
+    "yesRetake": "Yes, retake",
+    "report": "Report",
+    "lastAssessed": "Last assessed {{date}}",
+    "reportError": "Could not generate report. Please check your connection.",
+    "trendFlagged": "{{count}} patterns flagged",
+    "trendSome": "Some patterns noted",
+    "trendBalanced": "Looking balanced",
+    "quickLog": "Quick log",
+    "insights": "Insights",
+    "healthSnapshot": "Health snapshot",
+    "comingSoonSection": "Coming soon",
+    "aiInsight": "AI Insight",
+    "mythOfDay": "Myth of the Day",
+    "tapReveal": "Tap to reveal",
+    "mythLabel": "🚫 Myth",
+    "insightFallback": "Keep tracking daily — patterns become clearer over time. You're doing great! 🌸",
+    "insightError": "We couldn't load your insight right now. Please try again.",
+    "insightRetry": "Try again",
+    "talkToSakhi": "Talk to Sakhi",
+    "sleepLogged": "{{hours}}h logged",
+    "startedToday": "Started today",
+    "periodStarted": "Period started today?",
+    "howFeeling": "How are you feeling?",
+    "energyLevel": "Energy level",
+    "quickSleep": "Sleep",
+    "quickMood": "Mood",
+    "quickEnergy": "Energy",
+    "quickPeriod": "Period"
+  },
+  "moods": {
+    "happy": "Happy",
+    "calm": "Calm",
+    "anxious": "Anxious",
+    "sad": "Sad",
+    "irritable": "Irritable",
+    "exhausted": "Exhausted"
+  },
+  "risk": {
+    "low": {
+      "label": "Low",
+      "summary": "Your responses show few patterns commonly linked to PMOS. Keep tracking and check in again in a couple of months."
+    },
+    "moderate": {
+      "label": "Moderate",
+      "summary": "You show some patterns commonly linked to PMOS. We recommend talking to a gynaecologist to learn more."
+    },
+    "high": {
+      "label": "High",
+      "summary": "You show several patterns commonly linked to PMOS. Please consider seeing a doctor soon — early awareness helps."
+    },
+    "unknown": {
+      "label": "Unknown",
+      "summary": ""
+    }
+  },
+  "symptoms": {
+    "irregularCycle": "irregular cycle",
+    "hairFall": "unusual hair fall",
+    "acne": "jaw or chin acne",
+    "facialHair": "unwanted facial or body hair",
+    "weightGain": "unexplained weight gain",
+    "fatigue": "fatigue despite sleep",
+    "unrefreshingSleep": "unrefreshing sleep",
+    "priorPcos": "prior PCOS / PMOS history",
+    "insulinResistance": "insulin resistance"
+  },
+  "quiz": {
+    "questionOf": "Question {{current}} of {{total}}",
+    "scaleLow": "1 — Barely noticeable",
+    "scaleHigh": "5 — Significantly",
+    "yourResult": "Your Result",
+    "basedOn": "Based on {{count}} questions answered",
+    "patternLabel": "{{label}} Pattern",
+    "score": "Score: {{score}}",
+    "patternsCount": "You show {{count}} of 7 common PMOS patterns:",
+    "doctorReport": "Doctor Report",
+    "doctorReportDesc": "AI-generated health summary for your visit",
+    "preparingReport": "Preparing your report...",
+    "generateReport": "Generate My Doctor Report",
+    "healthSummary": "Your Health Summary",
+    "aiGenerated": "AI Generated",
+    "preparingPdf": "Preparing PDF...",
+    "downloadPdf": "⬇ Download PDF Report",
+    "startTracking": "Start Tracking My Health",
+    "retakeQuiz": "Retake Quiz",
+    "storyError": "Unable to generate report right now. Please check your connection and try again.",
+    "questions": {
+      "q1": {
+        "text": "How long is your usual menstrual cycle?",
+        "subtext": "Count from the first day of one period to the first day of the next.",
+        "options": {
+          "A": "Less than 21 days",
+          "B": "21–35 days (typical range)",
+          "C": "More than 35 days",
+          "D": "Not sure — it varies a lot"
+        }
+      },
+      "q2a": {
+        "text": "Do you experience heavy bleeding during your period?",
+        "options": {
+          "A": "Yes, it can be quite heavy",
+          "B": "No, it's usually light or moderate"
+        }
+      },
+      "q2b": {
+        "text": "Do you notice any of these between periods?",
+        "options": {
+          "A": "Spotting (light bleeding between periods)",
+          "B": "Bloating or pelvic discomfort",
+          "C": "Mood swings",
+          "D": "None of these"
+        }
+      },
+      "q2c": {
+        "text": "In the last 3 months, have you noticed any of these?",
+        "subtext": "Select all that apply.",
+        "options": {
+          "hairFall": "Unusual hair fall or thinning",
+          "acne": "Acne around jaw or chin",
+          "facialHair": "Unwanted facial or body hair",
+          "weightGain": "Unexplained weight gain",
+          "fatigue": "Feeling tired even after a full night's sleep"
+        }
+      },
+      "q3b": {
+        "text": "How is your energy usually?",
+        "options": {
+          "A": "Always tired, even when I sleep enough",
+          "B": "Sometimes low, but okay",
+          "C": "Generally fine"
+        }
+      },
+      "q3c": {
+        "text": "How is your energy usually?",
+        "options": {
+          "A": "Always tired, even when I sleep enough",
+          "B": "Sometimes low, but okay",
+          "C": "Generally fine"
+        }
+      },
+      "sleep": {
+        "text": "How is your sleep most nights?",
+        "options": {
+          "A": "Less than 6 hours — I don't sleep enough",
+          "B": "6–8 hours — feels about right",
+          "C": "More than 8 hours but still feel tired",
+          "D": "Fine — sleep doesn't feel like an issue"
+        }
+      },
+      "conditions": {
+        "text": "Have you ever been told you have any of these?",
+        "subtext": "Select all that apply.",
+        "options": {
+          "pcos": "PCOS or PMOS",
+          "thyroid": "Thyroid issues",
+          "insulin": "Insulin resistance",
+          "none": "None of these",
+          "unsure": "Not sure"
+        }
+      },
+      "duration": {
+        "text": "How long have you had these symptoms?",
+        "options": {
+          "A": "Less than 6 months",
+          "B": "6 months to 1 year",
+          "C": "More than 1 year"
+        }
+      },
+      "impact": {
+        "text": "How much do these symptoms affect your daily life?",
+        "subtext": "1 = barely noticeable, 5 = significantly affecting me"
+      }
+    }
+  },
+  "tracker": {
+    "period": "Period",
+    "sleep": "Sleep",
+    "weight": "Weight",
+    "mood": "Mood",
+    "metabolic": "Metabolic",
+    "lastCycle": "Your last cycle was <strong>{{days}} days</strong>",
+    "outsideRange": "Outside typical range",
+    "longerTypical": "Longer than typical — common in PMOS patterns. Worth mentioning to your doctor.",
+    "logPeriod": "Log a Period",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "flow": "Flow",
+    "flowSpotting": "Spotting",
+    "flowLight": "Light",
+    "flowMedium": "Medium",
+    "flowHeavy": "Heavy",
+    "painLevel": "Pain level: {{level}}/5",
+    "savePeriod": "Save Period Log",
+    "cycleLengthChart": "Cycle Length (last 6 months)",
+    "poorSleep": "⚠️ Poor sleep for 3+ days in a row",
+    "poorSleepTip": "Poor sleep can worsen PMOS symptoms. Try to aim for 7–8 hours.",
+    "logSleep": "Log Tonight's Sleep",
+    "hoursSlept": "Hours slept",
+    "hoursPlaceholder": "e.g. 7.5",
+    "restedFeel": "How rested did you feel? {{level}}/5",
+    "saveSleep": "Save Sleep Log",
+    "avgHours": "avg hrs / night",
+    "sleepChart": "Sleep (last 30 days)",
+    "logWeight": "Log Your Weight",
+    "weightTip": "Weekly check-in recommended. We show trends, not judgements.",
+    "weightKg": "Weight (kg)",
+    "weightPlaceholder": "e.g. 58.5",
+    "weightStable": "Your weight has been stable recently.",
+    "weightUp": "Slight upward trend this period.",
+    "weightDown": "Slight downward trend this period.",
+    "weightTrend": "Weight Trend",
+    "howFeelingToday": "How are you feeling today?",
+    "moodLogged": "✓ Mood logged!",
+    "recentMoods": "Recent Moods",
+    "metabolicCheckin": "Today's Metabolic Check-in",
+    "energy": "⚡ Energy: {{level}}/5",
+    "hunger": "🍽️ Hunger: {{level}}/5",
+    "sugarCravings": "🍬 Sugar cravings?",
+    "brainFog": "🌫️ Brain fog?",
+    "saveCheckin": "Save Check-in",
+    "avgEnergy": "Your average energy this week: <strong>{{avg}}/5</strong>",
+    "lowEnergyTip": "💡 Your energy is low this week — a common PMOS pattern, especially before your period.",
+    "calendar": {
+      "periodDays": "Logged period",
+      "predictedPeriod": "Predicted next period",
+      "moodLegend": "Emoji shows your logged mood for each day"
+    },
+    "insights": {
+      "title": "Your Patterns",
+      "moodTitle": "Mood Patterns",
+      "correlationTitle": "Health Correlations",
+      "emptyMood": "Log moods for a week to unlock mood pattern insights.",
+      "emptyCorrelation": "Log sleep, mood, and metabolic check-ins to see correlations.",
+      "patterns": {
+        "recurringAnxiety": "You often log feeling anxious — this is a common pattern worth discussing with your doctor.",
+        "recurringIrritability": "Irritability shows up frequently in your mood logs. Tracking helps you spot triggers over time.",
+        "prePeriodMood": "Your mood often shifts in the week before your period — a pattern many women with PMOS notice.",
+        "sleepEnergy": "Your energy tends to drop when sleep is under 6 hours.",
+        "energyCravings": "You often report cravings on low-energy days.",
+        "periodEnergy": "Your energy often dips in the week before your period.",
+        "prePeriodCravings": "You often report cravings before your period.",
+        "moodSleep": "Anxious or irritable moods show up more often after nights with less than 6 hours of sleep."
+      }
+    }
+  },
+  "chat": {
+    "mythCheck": "Myth Check",
+    "greeting": "Namaste, I'm Sakhi",
+    "subtitle": "Your gentle guide for PMOS, cycles, and wellness. Ask me anything.",
+    "typing": "Sakhi is typing",
+    "thinking": "Thinking...",
+    "error": "Sakhi is resting right now. Check your connection and try again.",
+    "retry": "Try again",
+    "placeholder": "Ask Sakhi anything...",
+    "send": "Send",
+    "languageHint": "Sakhi replies in your message language",
+    "detectedLanguage": "Replying in {{language}}",
+    "memory": "Sakhi remembers this conversation · {{count}} messages",
+    "companionRole": "AI companion",
+    "suggestionsLabel": "Try asking…",
+    "onboarding": {
+      "title": "Hi, I'm Sakhi 🌸",
+      "subtitle": "Your private wellness companion for PMOS, cycles, hormones, and the questions you might not ask anyone else.",
+      "traits": {
+        "gentle": "Warm & gentle",
+        "private": "Private on your device",
+        "multilingual": "Speaks your language"
+      }
+    },
+    "quotes": {
+      "q1": "What is PMOS?",
+      "q2": "Can I get pregnant?",
+      "q3": "What tests should I get?",
+      "q4": "Is my cycle normal?",
+      "q5": "Why am I so tired?",
+      "q6": "Tips for irregular periods"
+    }
+  },
+  "mythDeck": {
+    "title": "Myth vs Fact",
+    "subtitle": "Swipe left if it's a myth, right if it's a fact",
+    "myth": "Myth",
+    "fact": "Fact",
+    "swipeHint": "Swipe or use arrow keys ← Myth · Fact →",
+    "keyboardHint": "Keyboard: ← Myth · Fact →",
+    "cardRole": "Myth or fact card",
+    "cardProgress": "Card {{current}} of {{total}}",
+    "correctLabel": "Correct!",
+    "incorrectLabel": "Not quite",
+    "resultsTitle": "Your Score",
+    "correct": "correct",
+    "retake": "Play Again",
+    "lastScore": "Last score: {{score}}/{{total}}",
+    "savedOn": "Saved on {{date}}",
+    "feedback": {
+      "great": "Excellent myth-busting! You know your health facts.",
+      "good": "Good effort! Review the explanations to learn more.",
+      "learn": "Keep learning — these myths are very common in India."
+    }
+  },
+  "mythChecker": {
+    "title": "Myth Detector",
+    "subtitle": "Paste text from WhatsApp or social media",
+    "placeholder": "Paste advice you received...",
+    "checking": "Checking...",
+    "factCheck": "Fact Check",
+    "error": "Could not fact-check right now. Please try again.",
+    "retry": "Try again",
+    "accurate": "✓ Likely accurate",
+    "caution": "🚩 Needs caution",
+    "isAccurate": "Is this accurate?",
+    "evidence": "What evidence says",
+    "risks": "Risks if followed",
+    "recommendation": "What to do instead"
+  },
+  "care": {
+    "nextSteps": {
+      "low": "Keep tracking for 2 more months, then reassess.",
+      "moderate": "We recommend visiting a gynaecologist. Here's how to prepare.",
+      "high": "Please see a doctor soon. Here's what to do."
+    },
+    "whatNext": "What to do next",
+    "cycleCompare": "PMOS vs Normal Cycle",
+    "findClinic": "Find a clinic",
+    "getDirections": "Get Directions",
+    "recommendedTests": "Recommended tests",
+    "regionWellness": "Regional wellness tip",
+    "regionCare": "Care suggestion for your region",
+    "regionFoods": "Local foods to explore"
+  },
+  "androgen": {
+    "saved": "Check-in saved!",
+    "savedDesc": "See you next week. Keep tracking — patterns tell your story.",
+    "viewTrends": "View Trends →",
+    "alreadyDone": "Already checked in",
+    "alreadyDoneDesc": "You logged your androgen check-in this week. Great consistency!",
+    "viewTrendsBtn": "View Trends",
+    "stepProgress": "Step {{current}} of {{total}}",
+    "hairTitle": "How is your hair this week?",
+    "hairOpt0": "No unusual fall",
+    "hairOpt1": "Some extra fall on pillow/brush",
+    "hairOpt2": "Significant thinning or patches",
+    "acneTitle": "Any breakouts this week?",
+    "facialHairTitle": "Any unwanted hair growth?",
+    "facialHairNone": "None",
+    "facialHairSame": "Same as usual",
+    "facialHairMore": "Noticing more than usual",
+    "scalpTitle": "How does your scalp feel?",
+    "scalpDry": "Very dry",
+    "scalpNormal": "Normal",
+    "scalpOily": "Very oily",
+    "skinTitle": "Any dark patches on neck, underarms, or inner thighs?",
+    "skinHintSimple": "Dark patches on skin can mean your body has trouble processing sugar",
+    "skinHintMedical": "Dark patches (acanthosis nigricans) can be linked to insulin resistance, common in PMOS",
+    "skinNo": "No",
+    "skinMaybe": "Maybe",
+    "skinYes": "Yes, noticeable",
+    "trendsTitle": "Your Androgen Trends"
+  },
+  "regionContent": {
+    "north": {
+      "wellnessTip": "North Indian meals like dal-chawal and roti-sabzi offer steady energy. Pair with lassi for gut-friendly protein and hydration.",
+      "careTip": "Try balanced plates: dal, roti, seasonal sabzi, and lassi — gentle on blood sugar and easy to sustain daily.",
+      "foods": "dal-chawal · roti-sabzi · lassi"
+    },
+    "south": {
+      "wellnessTip": "South Indian staples like idli, sambhar, and rasam are light and fermented — great for steady energy and digestion.",
+      "careTip": "Include idli or dosa with sambhar and rasam; add coconut water for hydration on warm days.",
+      "foods": "idli · sambhar · rasam"
+    },
+    "east": {
+      "wellnessTip": "East Indian meals like fish curry with rice and mishti doi can be nourishing — balance sweets with protein and fibre.",
+      "careTip": "Enjoy fish curry with rice for omega-3s; keep mishti doi as an occasional treat alongside vegetables.",
+      "foods": "fish curry · mishti doi · rice"
+    },
+    "west": {
+      "wellnessTip": "West Indian snacks like dhokla and thepla with chaas support steady energy without heavy frying.",
+      "careTip": "Try dhokla or thepla with chaas for a light, protein-friendly meal that travels well for busy days.",
+      "foods": "dhokla · thepla · chaas"
+    }
+  },
+  "report": {
+    "letterhead": {
+      "app": "Cyra",
+      "title": "Cyra Health Report"
+    },
+    "patient": "Patient",
+    "patientAnonymous": "Patient (name not provided)",
+    "prepared": "Prepared",
+    "purpose": "Purpose",
+    "purposeValue": "Gynaecologist consultation",
+    "pattern": "Pattern",
+    "riskAssessment": "PMOS Risk Assessment",
+    "assessedOn": "Assessed {{date}}",
+    "scoreLabel": "Risk Score",
+    "aiGenerated": "AI-assisted summary",
+    "exportPdf": "Export PDF for Doctor",
+    "exporting": "Preparing PDF…",
+    "exportError": "Could not generate PDF. Please try again.",
+    "footerNote": "Bring this summary to your appointment. Your doctor may request additional tests based on your clinical examination.",
+    "loader": {
+      "title": "Preparing your report",
+      "subtitle": "Compiling your health data into a doctor-ready summary",
+      "steps": {
+        "analyzing": "Analyzing symptom patterns",
+        "timeline": "Building health timeline",
+        "narrative": "Writing clinical summary",
+        "finalizing": "Finalizing report"
+      }
+    },
+    "sections": {
+      "timeline": "Health Timeline",
+      "timelineSub": "Recent events from your tracking history",
+      "symptoms": "Symptom Summary",
+      "symptomsSub": "Patterns identified from your assessment",
+      "cycle": "Menstrual Cycle Summary",
+      "cycleSub": "Period tracking and cycle patterns",
+      "vitals": "Sleep & Energy",
+      "vitalsSub": "Recent wellness indicators",
+      "narrative": "Clinical Summary",
+      "narrativeSub": "AI-generated overview for your doctor",
+      "tests": "Recommended Tests",
+      "testsSub": "Discuss these with your gynaecologist"
+    },
+    "timeline": {
+      "empty": "No tracking events yet. Continue logging to enrich future reports.",
+      "quiz": "Symptom Assessment",
+      "quizDetail": "PMOS quiz completed — score {{score}}, {{level}} pattern",
+      "period": "Period Logged",
+      "periodDetail": "Flow: {{flow}} · {{days}} days · Pain {{pain}}/5",
+      "periodStarted": "Period start recorded",
+      "sleep": "Sleep Pattern",
+      "sleepDetail": "Avg {{avg}}h over last {{count}} entries",
+      "mood": "Mood Logged",
+      "androgen": "Androgen Check-in",
+      "androgenDetail": "Weekly symptom check completed"
+    },
+    "symptoms": {
+      "none": "No significant patterns flagged in this assessment.",
+      "flagged": "Flagged"
+    },
+    "cycle": {
+      "noData": "No period data logged yet. Add periods in Tracker to include cycle analysis.",
+      "regular": "Your average cycle is {{avg}} days — within typical range.",
+      "irregular": "Average cycle of {{avg}} days — outside typical 21–35 day range. Worth discussing with your doctor.",
+      "limited": "Limited cycle data available. More logs will improve accuracy.",
+      "avgLength": "Avg Cycle",
+      "sinceLast": "Since Last",
+      "nextExpected": "Next Expected",
+      "colStart": "Start",
+      "colEnd": "End",
+      "colFlow": "Flow",
+      "colPain": "Pain"
+    },
+    "vitals": {
+      "avgSleep": "Avg sleep / night",
+      "avgEnergy": "Avg energy",
+      "weightStable": "Weight has been stable over tracked period.",
+      "weightUp": "Weight up {{diff}} kg over tracked period.",
+      "weightDown": "Weight down {{diff}} kg over tracked period."
+    },
+    "generateCta": "Generate Doctor Report",
+    "generateCtaDesc": "Create a professional summary to share at your next appointment",
+    "viewReport": "View Full Report"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Your body deserves to be understood",
+      "subtitle": "A private companion to recognize patterns, track your health, and prepare for the care you deserve.",
+      "tagPrivate": "Private & on your device",
+      "tagIndia": "Made for women in India",
+      "cta": "Get Started"
+    },
+    "profile": {
+      "title": "Let's personalize your experience",
+      "subtitle": "We'll use your first name to make the app feel warm and personal.",
+      "firstName": "First name",
+      "firstNamePlaceholder": "What should we call you?",
+      "ageRange": "Age range",
+      "age1824": "18–24",
+      "age2534": "25–34",
+      "age3540": "35–40",
+      "agePreferNot": "Prefer not to say",
+      "region": "Your region",
+      "language": "Preferred language",
+      "continue": "Continue"
+    },
+    "slides": {
+      "next": "Next",
+      "finish": "Continue",
+      "symptoms": {
+        "title": "Understand your symptoms",
+        "desc": "Take a gentle assessment to spot patterns commonly linked to PMOS — without scary labels or diagnoses."
+      },
+      "track": {
+        "title": "Track your health patterns",
+        "desc": "Log sleep, mood, cycles, and more. See trends over time so you can advocate for yourself with confidence."
+      },
+      "doctor": {
+        "title": "Prepare for doctor visits",
+        "desc": "Build a clear picture of your health to share with your doctor — summaries, logs, and next steps in one place."
+      }
+    },
+    "assessment": {
+      "title": "Take your first PMOS assessment",
+      "titleNamed": "{{name}}, ready for your first assessment?",
+      "subtitle": "A 3-minute quiz helps us understand your unique patterns.",
+      "point1": "Private — stays on your device",
+      "point2": "No diagnosis — awareness only",
+      "point3": "Unlocks your personal health dashboard",
+      "start": "Start Assessment",
+      "skip": "Skip for now"
+    }
+  },
+  "comingSoon": {
+    "badge": "Coming Soon",
+    "defaultDescription": "We are currently improving this feature to provide a better experience.",
+    "chat": {
+      "title": "Talk to Sakhi"
+    },
+    "weeklyInsights": {
+      "title": "AI Insight"
+    },
+    "mythChecker": {
+      "title": "Myth Checker"
+    },
+    "aiReports": {
+      "title": "AI Doctor Report"
+    }
+  }
+}

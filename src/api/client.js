@@ -1,28 +1,64 @@
-const BASE_URL = '';  // Proxied via Vite dev server to localhost:3001
+const BASE_URL = '';
+const REQUEST_TIMEOUT_MS = 90000;
 
-async function apiFetch(path, body) {
-  const res = await fetch(`${BASE_URL}${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: 'Network error' }));
-    throw new Error(err.error || `HTTP ${res.status}`);
+const GENERIC_ERROR = 'Something went wrong. Please try again later.';
+
+export class ApiError extends Error {
+  constructor(message, status = 0) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
   }
-  return res.json();
+}
+
+function userFacingMessage() {
+  return GENERIC_ERROR;
+}
+
+async function apiFetch(path, body, { method = 'POST' } = {}) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(`${BASE_URL}${path}`, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: method === 'GET' ? undefined : JSON.stringify(body ?? {}),
+      signal: controller.signal,
+    });
+
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {
+      data = {};
+    }
+
+    if (!res.ok) {
+      throw new ApiError(userFacingMessage(), res.status);
+    }
+
+    return data;
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    throw new ApiError(userFacingMessage(), err.name === 'AbortError' ? 408 : 0);
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 export const api = {
-  chat: (messages, mode = 'chat') =>
-    apiFetch('/api/chat', { messages, mode }),
+  getStatus: () => apiFetch('/api/status', null, { method: 'GET' }),
 
-  healthStory: (healthData) =>
-    apiFetch('/api/health-story', { healthData }),
+  chat: (messages, mode = 'chat', language = 'en') =>
+    apiFetch('/api/chat', { messages, mode, language }),
 
-  weeklyInsight: (last7Days) =>
-    apiFetch('/api/weekly-insight', { last7Days }),
+  healthStory: (healthData, language = 'en') =>
+    apiFetch('/api/health-story', { healthData, language }),
 
-  mythCheck: (text) =>
-    apiFetch('/api/myth-check', { text }),
+  weeklyInsight: (last7Days, language = 'en') =>
+    apiFetch('/api/weekly-insight', { last7Days, language }),
+
+  mythCheck: (text, language = 'en') =>
+    apiFetch('/api/myth-check', { text, language }),
 };

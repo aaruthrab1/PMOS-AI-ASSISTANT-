@@ -3,7 +3,7 @@ import { formatDate } from '../utils/dateUtils.js';
 /**
  * Generate the doctor report PDF using jsPDF + jsPDF-autotable
  */
-export async function generateDoctorReport({ healthStory, quizResult, periodLogs, userName }) {
+export async function generateDoctorReport({ healthStory, quizResult, periodLogs, userName, reportData }) {
   // Dynamic import to avoid large bundle at startup
   const { default: jsPDF } = await import('jspdf');
   await import('jspdf-autotable');
@@ -14,15 +14,20 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
   const contentW = pageW - margin * 2;
 
   // ===== HEADER =====
-  doc.setFillColor(123, 110, 246); // violet-500
+  doc.setFillColor(212, 99, 127); // brand-rose
   doc.rect(0, 0, pageW, 28, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(18);
   doc.setFont('helvetica', 'bold');
-  doc.text('PMOS Companion', margin, 12);
+  doc.text('Cyra', margin, 12);
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
-  doc.text('Health Summary for Doctor Visit', margin, 20);
+  doc.text('Cyra Health Report', margin, 20);
+  if (reportData?.meta?.reportId) {
+    doc.setFontSize(8);
+    doc.text(reportData.meta.reportId, pageW - margin, 12, { align: 'right' });
+  }
+  doc.setFontSize(10);
   doc.text(`Generated: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`, pageW - margin, 20, { align: 'right' });
 
   // ===== PATIENT INFO =====
@@ -63,7 +68,7 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
         // Section header
         doc.setFontSize(11);
         doc.setFont('helvetica', 'bold');
-        doc.setTextColor(123, 110, 246);
+        doc.setTextColor(212, 99, 127);
         const wrapped = doc.splitTextToSize(header, contentW);
         doc.text(wrapped, margin, y);
         y += wrapped.length * 5 + 2;
@@ -97,7 +102,7 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
 
     doc.setFontSize(11);
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor(123, 110, 246);
+    doc.setTextColor(212, 99, 127);
     doc.text('Cycle Log (Last 3 Months)', margin, y);
     y += 6;
 
@@ -123,8 +128,8 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
       body: rows,
       margin: { left: margin, right: margin },
       styles: { fontSize: 9, cellPadding: 3 },
-      headStyles: { fillColor: [123, 110, 246], textColor: 255 },
-      alternateRowStyles: { fillColor: [248, 247, 255] },
+      headStyles: { fillColor: [212, 99, 127], textColor: 255 },
+      alternateRowStyles: { fillColor: [255, 245, 248] },
       theme: 'grid',
     });
     y = doc.lastAutoTable.finalY + 10;
@@ -134,7 +139,7 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
   if (y > 240) { doc.addPage(); y = 20; }
   doc.setFontSize(11);
   doc.setFont('helvetica', 'bold');
-  doc.setTextColor(123, 110, 246);
+  doc.setTextColor(212, 99, 127);
   doc.text('Recommended Tests to Ask Your Doctor About', margin, y);
   y += 6;
   const tests = [
@@ -150,7 +155,7 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
     body: tests,
     margin: { left: margin, right: margin },
     styles: { fontSize: 9, cellPadding: 3 },
-    headStyles: { fillColor: [123, 110, 246], textColor: 255 },
+    headStyles: { fillColor: [212, 99, 127], textColor: 255 },
     alternateRowStyles: { fillColor: [248, 247, 255] },
     theme: 'grid',
   });
@@ -163,9 +168,9 @@ export async function generateDoctorReport({ healthStory, quizResult, periodLogs
     doc.setFontSize(8);
     doc.setTextColor(180);
     doc.setFont('helvetica', 'normal');
-    doc.text('Prepared using PMOS Companion — for awareness only, not a diagnosis. Please review with a qualified healthcare professional.', margin, 287, { maxWidth: contentW });
+    doc.text('Prepared using Cyra — for awareness only, not a diagnosis. Please review with a qualified healthcare professional.', margin, 287, { maxWidth: contentW });
     doc.text(`Page ${i} of ${pageCount}`, pageW - margin, 292, { align: 'right' });
   }
 
-  doc.save(`PMOS_Health_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+  doc.save(`Cyra_Health_Report_${new Date().toISOString().split('T')[0]}.pdf`);
 }

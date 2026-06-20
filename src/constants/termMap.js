@@ -27,25 +27,3 @@ export const TERM_MAP = {
   "androgen": "a type of hormone (sometimes called a 'male hormone') that women also have",
 };
 
-export const REGIONAL_FOODS = {
-  north: {
-    label: "North India",
-    foods: ["dal-chawal", "roti-sabzi", "lassi", "parathas", "khichdi"],
-    examples: "Like eating dal-chawal, roti-sabzi, or having lassi",
-  },
-  south: {
-    label: "South India",
-    foods: ["idli-sambhar", "rasam", "coconut water", "dosa", "rice"],
-    examples: "Like having idli-sambhar, rasam, or coconut water",
-  },
-  east: {
-    label: "East India",
-    foods: ["momos", "fish curry", "mishti doi", "rice", "litti chokha"],
-    examples: "Like having fish curry, momos, or mishti doi",
-  },
-  west: {
-    label: "West India",
-    foods: ["dhokla", "thepla", "chaas", "modak", "poha"],
-    examples: "Like having dhokla, thepla, or chaas",
-  },
-};

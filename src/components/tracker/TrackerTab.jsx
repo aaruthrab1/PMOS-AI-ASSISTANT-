@@ -1,6 +1,15 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, Suspense, lazy, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useGlobal } from '../../context/GlobalContext.jsx';
 import { today, formatDateShort, getMonthLabel, daysBetween, predictNextPeriod } from '../../utils/dateUtils.js';
+import { getPeriodDateSet, getPredictedPeriodDates, moodByDate } from '../../utils/calendarUtils.js';
+import { useTrackerInsights } from '../../hooks/useTrackerInsights.js';
+import MonthCalendar, { PeriodCalendarLegend, MoodCalendarLegend } from './MonthCalendar.jsx';
+import TrackerInsightsCard from './TrackerInsightsCard.jsx';
+import { TabPill } from '../shared/ui.jsx';
+import { FadeUp } from '../shared/motion.jsx';
+import { MOOD_KEYS, MOOD_EMOJIS, MOOD_COLORS, normalizeMoodKey } from '../../i18n/helpers.js';
+import { Disclaimer } from '../shared/Disclaimer.jsx';
 
 const BarChart = lazy(() => import('recharts').then(m => ({ default: m.BarChart })));
 const Bar = lazy(() => import('recharts').then(m => ({ default: m.Bar })));
@@ -11,13 +20,27 @@ const YAxis = lazy(() => import('recharts').then(m => ({ default: m.YAxis })));
 const Tooltip = lazy(() => import('recharts').then(m => ({ default: m.Tooltip })));
 const ResponsiveContainer = lazy(() => import('recharts').then(m => ({ default: m.ResponsiveContainer })));
 
-const TABS = ['Period', 'Sleep', 'Weight', 'Mood', 'Metabolic'];
+const TRACKER_TABS = [
+  { id: 'Period', labelKey: 'tracker.period' },
+  { id: 'Sleep', labelKey: 'tracker.sleep' },
+  { id: 'Weight', labelKey: 'tracker.weight' },
+  { id: 'Mood', labelKey: 'tracker.mood' },
+  { id: 'Metabolic', labelKey: 'tracker.metabolic' },
+];
 
 // ─── Period Log ───────────────────────────────
 function PeriodLog() {
+  const { t } = useTranslation();
   const { periodLogs, setPeriodLogs } = useGlobal();
   const [form, setForm] = useState({ startDate: today(), endDate: '', flow: 'medium', pain: 3 });
   const [saved, setSaved] = useState(false);
+  const now = new Date();
+  const [viewYear, setViewYear] = useState(now.getFullYear());
+  const [viewMonth, setViewMonth] = useState(now.getMonth());
+
+  const periodDateSet = useMemo(() => getPeriodDateSet(periodLogs), [periodLogs]);
+  const predictedDateSet = useMemo(() => getPredictedPeriodDates(periodLogs), [periodLogs]);
+  const prediction = predictNextPeriod(periodLogs);
 
   const chartData = [...periodLogs]
     .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
@@ -47,53 +70,70 @@ function PeriodLog() {
 
   return (
     <div className="space-y-4 animate-fade-in">
+      <div className="card">
+        <MonthCalendar
+          year={viewYear}
+          month={viewMonth}
+          onMonthChange={(y, m) => { setViewYear(y); setViewMonth(m); }}
+          mode="period"
+          periodDateSet={periodDateSet}
+          predictedDateSet={predictedDateSet}
+          legend={<PeriodCalendarLegend />}
+        />
+        {prediction && (
+          <p className="tracker-calendar-prediction">
+            {t('tracker.calendar.predictedPeriod')}: <strong>{formatDateShort(prediction.date)}</strong>
+          </p>
+        )}
+      </div>
+
       {lastCycleLen && (
-        <div className="card" style={{ background: lastCycleLen < 21 || lastCycleLen > 35 ? 'var(--risk-moderate-bg)' : 'var(--bg-surface)' }}>
-          <p style={{ color: 'var(--text-primary)', fontWeight: '500' }}>
-            Your last cycle was <strong>{lastCycleLen} days</strong>
+        <div className={`card ${(lastCycleLen < 21 || lastCycleLen > 35) ? 'notice-warning' : ''}`}>
+          <div style={{ color: 'inherit', fontWeight: '500' }}>
+            <span dangerouslySetInnerHTML={{ __html: t('tracker.lastCycle', { days: lastCycleLen }) }} />
             {(lastCycleLen < 21 || lastCycleLen > 35) && (
-              <span className="pill ml-2" style={{ background: 'var(--risk-moderate-bg)', color: 'var(--risk-moderate-text)', fontSize: '11px' }}>
-                Outside typical range
+              <span className="pill ml-2" style={{ background: 'rgba(0,0,0,0.08)', color: 'inherit', fontSize: '13px' }}>
+                {t('tracker.outsideRange')}
               </span>
             )}
-          </p>
+          </div>
           {(lastCycleLen < 21 || lastCycleLen > 35) && (
-            <p style={{ fontSize: '13px', color: 'var(--risk-moderate-text)', marginTop: '4px' }}>
-              Longer than typical — common in PMOS patterns. Worth mentioning to your doctor.
+            <p style={{ fontSize: '13px', marginTop: '4px', opacity: 0.9 }}>
+              {t('tracker.longerTypical')}
             </p>
           )}
         </div>
       )}
 
       <div className="card space-y-3">
-        <h3 style={{ color: 'var(--text-primary)', marginBottom: '4px' }}>Log a Period</h3>
+        <h3 style={{ color: 'var(--text-primary)', marginBottom: '4px' }}>{t('tracker.logPeriod')}</h3>
         <div className="flex gap-3">
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>Start Date</label>
+            <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>{t('tracker.startDate')}</label>
             <input type="date" className="input-field" value={form.startDate} onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))} />
           </div>
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>End Date</label>
+            <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>{t('tracker.endDate')}</label>
             <input type="date" className="input-field" value={form.endDate} onChange={e => setForm(f => ({ ...f, endDate: e.target.value }))} />
           </div>
         </div>
         <div>
-          <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>Flow</label>
+          <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>{t('tracker.flow')}</label>
           <div className="flex gap-2">
             {['spotting', 'light', 'medium', 'heavy'].map(f => (
               <button key={f} id={`flow-${f}`} onClick={() => setForm(v => ({ ...v, flow: f }))}
-                style={{ flex: 1, padding: '8px 4px', borderRadius: '8px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', border: `1.5px solid ${form.flow === f ? 'var(--rose-400)' : 'var(--border)'}`, background: form.flow === f ? 'var(--rose-100)' : 'var(--bg-surface)', color: form.flow === f ? 'var(--rose-400)' : 'var(--text-secondary)' }}>
-                {f.charAt(0).toUpperCase() + f.slice(1)}
+                style={{ flex: 1, padding: '8px 4px', borderRadius: '8px', fontSize: '13px', fontWeight: '500', cursor: 'pointer', minHeight: '44px', border: `1.5px solid ${form.flow === f ? 'var(--rose-500)' : 'var(--border)'}`, background: form.flow === f ? 'var(--rose-100)' : 'var(--bg-surface)', color: form.flow === f ? 'var(--rose-500)' : 'var(--text-secondary)' }}>
+                {t(`tracker.flow${f.charAt(0).toUpperCase()}${f.slice(1)}`)}
               </button>
             ))}
           </div>
         </div>
         <div>
-          <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>Pain level: {form.pain}/5</label>
-          <input type="range" min="1" max="5" value={form.pain} onChange={e => setForm(v => ({ ...v, pain: parseInt(e.target.value) }))} style={{ width: '100%', accentColor: 'var(--violet-500)' }} />
+          <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>{t('tracker.painLevel', { level: form.pain })}</label>
+          <input type="range" min="1" max="5" value={form.pain} onChange={e => setForm(v => ({ ...v, pain: parseInt(e.target.value) }))} style={{ width: '100%', accentColor: 'var(--lavender-500)' }} />
         </div>
         <button id="period-save-btn" className="btn-primary w-full" onClick={handleSave}>
-          {saved ? '✓ Saved!' : 'Save Period Log'}
+          {saved ? t('common.saved') : t('tracker.savePeriod')}
         </button>
       </div>
 
@@ -103,10 +143,10 @@ function PeriodLog() {
           <Suspense fallback={<div className="skeleton" style={{ height: 140 }} />}>
             <ResponsiveContainer width="100%" height={140}>
               <BarChart data={chartData}>
-                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--text-tertiary)' }} />
-                <YAxis tick={{ fontSize: 11, fill: 'var(--text-tertiary)' }} domain={[0, 50]} />
+                <XAxis dataKey="name" tick={{ fontSize: 13, fill: 'var(--text-tertiary)' }} />
+                <YAxis tick={{ fontSize: 13, fill: 'var(--text-tertiary)' }} domain={[0, 50]} />
                 <Tooltip contentStyle={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '8px', fontSize: '13px' }} />
-                <Bar dataKey="length" fill="var(--violet-500)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="length" fill="var(--brand-rose)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </Suspense>
@@ -118,6 +158,7 @@ function PeriodLog() {
 
 // ─── Sleep Log ────────────────────────────────
 function SleepLog() {
+  const { t } = useTranslation();
   const { sleepLogs, setSleepLogs } = useGlobal();
   const [hours, setHours] = useState('');
   const [restedness, setRestedness] = useState(3);
@@ -144,34 +185,34 @@ function SleepLog() {
   return (
     <div className="space-y-4 animate-fade-in">
       {poorSleep && (
-        <div className="card" style={{ background: 'var(--risk-moderate-bg)', border: 'none' }}>
-          <p style={{ color: 'var(--risk-moderate-text)', fontWeight: '500' }}>
-            ⚠️ Poor sleep for 3+ days in a row
+        <div className="card notice-warning">
+          <p style={{ fontWeight: '500' }}>
+            {t('tracker.poorSleep')}
           </p>
-          <p style={{ fontSize: '13px', color: 'var(--risk-moderate-text)', opacity: 0.85 }}>
-            Poor sleep can worsen PMOS symptoms. Try to aim for 7–8 hours.
+          <p style={{ fontSize: '13px', opacity: 0.9 }}>
+            {t('tracker.poorSleepTip')}
           </p>
         </div>
       )}
 
       <div className="card space-y-3">
-        <h3 style={{ color: 'var(--text-primary)' }}>Log Tonight's Sleep</h3>
+        <h3 style={{ color: 'var(--text-primary)' }}>{t('tracker.logSleep')}</h3>
         <div>
-          <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>Hours slept</label>
-          <input id="sleep-hours-input" type="number" min="0" max="24" step="0.5" className="input-field" value={hours} onChange={e => setHours(e.target.value)} placeholder="e.g. 7.5" />
+          <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>{t('tracker.hoursSlept')}</label>
+          <input id="sleep-hours-input" type="number" min="0" max="24" step="0.5" className="input-field" value={hours} onChange={e => setHours(e.target.value)} placeholder={t('tracker.hoursPlaceholder')} />
         </div>
         <div>
-          <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>How rested did you feel? {restedness}/5</label>
-          <input type="range" min="1" max="5" value={restedness} onChange={e => setRestedness(parseInt(e.target.value))} style={{ width: '100%', accentColor: 'var(--violet-500)' }} />
+          <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>{t('tracker.restedFeel', { level: restedness })}</label>
+          <input type="range" min="1" max="5" value={restedness} onChange={e => setRestedness(parseInt(e.target.value))} style={{ width: '100%', accentColor: 'var(--lavender-500)' }} />
         </div>
-        <button id="sleep-save-btn" className="btn-primary w-full" onClick={handleSave}>{saved ? '✓ Saved!' : 'Save Sleep Log'}</button>
+        <button id="sleep-save-btn" className="btn-primary w-full" onClick={handleSave}>{saved ? t('common.saved') : t('tracker.saveSleep')}</button>
       </div>
 
       {avg && (
         <div className="card" style={{ display: 'flex', gap: '16px' }}>
           <div style={{ flex: 1, textAlign: 'center' }}>
-            <div style={{ fontSize: '28px', fontWeight: '700', color: parseFloat(avg) < 6 ? 'var(--risk-high-text)' : 'var(--violet-500)' }}>{avg}</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>avg hrs / night</div>
+            <div style={{ fontSize: '28px', fontWeight: '700', color: parseFloat(avg) < 6 ? 'var(--notice-warning-text)' : 'var(--rose-500)' }}>{avg}</div>
+            <div style={{ fontSize: '13px', color: 'var(--text-tertiary)' }}>avg hrs / night</div>
           </div>
         </div>
       )}
@@ -182,10 +223,10 @@ function SleepLog() {
           <Suspense fallback={<div className="skeleton" style={{ height: 140 }} />}>
             <ResponsiveContainer width="100%" height={140}>
               <LineChart data={chartData}>
-                <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'var(--text-tertiary)' }} interval="preserveStartEnd" />
-                <YAxis domain={[0, 12]} tick={{ fontSize: 10, fill: 'var(--text-tertiary)' }} />
+                <XAxis dataKey="name" tick={{ fontSize: 13, fill: 'var(--text-tertiary)' }} interval="preserveStartEnd" />
+                <YAxis domain={[0, 12]} tick={{ fontSize: 13, fill: 'var(--text-tertiary)' }} />
                 <Tooltip contentStyle={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '8px', fontSize: '13px' }} />
-                <Line type="monotone" dataKey="hours" stroke="var(--violet-400)" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="hours" stroke="var(--brand-rose)" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </Suspense>
@@ -232,7 +273,7 @@ function WeightLog() {
         <p style={{ fontSize: '13px', color: 'var(--text-tertiary)' }}>Weekly check-in recommended. We show trends, not judgements.</p>
         <div className="flex gap-2 items-end">
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '12px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>Weight (kg)</label>
+            <label style={{ fontSize: '13px', color: 'var(--text-tertiary)', display: 'block', marginBottom: '4px' }}>Weight (kg)</label>
             <input id="weight-input" type="number" step="0.1" className="input-field" value={weight} onChange={e => setWeight(e.target.value)} placeholder="e.g. 58.5" />
           </div>
           <button id="weight-save-btn" className="btn-primary" onClick={handleSave} style={{ padding: '12px 20px', flexShrink: 0 }}>{saved ? '✓' : 'Save'}</button>
@@ -247,10 +288,10 @@ function WeightLog() {
           <Suspense fallback={<div className="skeleton" style={{ height: 140 }} />}>
             <ResponsiveContainer width="100%" height={140}>
               <LineChart data={chartData}>
-                <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'var(--text-tertiary)' }} interval="preserveStartEnd" />
-                <YAxis tick={{ fontSize: 10, fill: 'var(--text-tertiary)' }} domain={['dataMin - 2', 'dataMax + 2']} />
+                <XAxis dataKey="name" tick={{ fontSize: 13, fill: 'var(--text-tertiary)' }} interval="preserveStartEnd" />
+                <YAxis tick={{ fontSize: 13, fill: 'var(--text-tertiary)' }} domain={['dataMin - 2', 'dataMax + 2']} />
                 <Tooltip contentStyle={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '8px', fontSize: '13px' }} />
-                <Line type="monotone" dataKey="weight" stroke="var(--violet-500)" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="weight" stroke="var(--brand-rose)" strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </Suspense>
@@ -261,24 +302,20 @@ function WeightLog() {
 }
 
 // ─── Mood Log ────────────────────────────────
-const MOODS = [
-  { emoji: '😊', label: 'Happy',     color: '#4ADE80' },
-  { emoji: '😌', label: 'Calm',      color: '#60A5FA' },
-  { emoji: '😰', label: 'Anxious',   color: '#FBBF24' },
-  { emoji: '😢', label: 'Sad',       color: '#818CF8' },
-  { emoji: '😤', label: 'Irritable', color: '#F87171' },
-  { emoji: '😩', label: 'Exhausted', color: '#A78BFA' },
-];
-
-function MoodLog() {
+function MoodLog({ insights }) {
+  const { t } = useTranslation();
   const { moodLogs, setMoodLogs } = useGlobal();
   const [saved, setSaved] = useState(false);
+  const now = new Date();
+  const [viewYear, setViewYear] = useState(now.getFullYear());
+  const [viewMonth, setViewMonth] = useState(now.getMonth());
   const todayMood = moodLogs.find(m => m.date === today());
+  const moodMap = useMemo(() => moodByDate(moodLogs), [moodLogs]);
 
-  const handleMood = (label) => {
+  const handleMood = (moodKey) => {
     setMoodLogs(prev => {
       const filtered = prev.filter(m => m.date !== today());
-      return [...filtered, { date: today(), mood: label }];
+      return [...filtered, { date: today(), mood: moodKey }];
     });
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
@@ -288,29 +325,46 @@ function MoodLog() {
 
   return (
     <div className="space-y-4 animate-fade-in">
+      <TrackerInsightsCard
+        insights={insights.moodPatterns}
+        title={t('tracker.insights.moodTitle')}
+        emptyMessage={t('tracker.insights.emptyMood')}
+      />
+
       <div className="card">
-        <h3 style={{ color: 'var(--text-primary)', marginBottom: '16px' }}>How are you feeling today?</h3>
+        <MonthCalendar
+          year={viewYear}
+          month={viewMonth}
+          onMonthChange={(y, m) => { setViewYear(y); setViewMonth(m); }}
+          mode="mood"
+          moodMap={moodMap}
+          legend={<MoodCalendarLegend />}
+        />
+      </div>
+
+      <div className="card">
+        <h3 style={{ color: 'var(--text-primary)', marginBottom: '16px' }}>{t('tracker.howFeelingToday')}</h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
-          {MOODS.map(m => (
-            <button key={m.label} id={`mood-${m.label}`} onClick={() => handleMood(m.label)}
-              style={{ padding: '12px 8px', borderRadius: '12px', border: `2px solid ${todayMood?.mood === m.label ? m.color : 'var(--border)'}`, background: todayMood?.mood === m.label ? `${m.color}22` : 'var(--bg-surface)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', transition: 'all 0.15s' }}>
-              <span style={{ fontSize: '28px' }}>{m.emoji}</span>
-              <span style={{ fontSize: '12px', fontWeight: '500', color: 'var(--text-secondary)' }}>{m.label}</span>
+          {MOOD_KEYS.map(key => (
+            <button key={key} id={`mood-${key}`} onClick={() => handleMood(key)}
+              style={{ padding: '12px 8px', borderRadius: '12px', border: `2px solid ${normalizeMoodKey(todayMood?.mood) === key ? MOOD_COLORS[key] : 'var(--border)'}`, background: normalizeMoodKey(todayMood?.mood) === key ? `${MOOD_COLORS[key]}22` : 'var(--bg-surface)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', transition: 'all 0.15s' }}>
+              <span style={{ fontSize: '28px' }}>{MOOD_EMOJIS[key]}</span>
+              <span style={{ fontSize: '13px', fontWeight: '500', color: 'var(--text-secondary)' }}>{t(`moods.${key}`)}</span>
             </button>
           ))}
         </div>
-        {saved && <p style={{ color: 'var(--success)', fontSize: '13px', textAlign: 'center', marginTop: '12px' }}>✓ Mood logged!</p>}
+        {saved && <p style={{ color: 'var(--success)', fontSize: '13px', textAlign: 'center', marginTop: '12px' }}>{t('tracker.moodLogged')}</p>}
       </div>
 
       {recent.length > 0 && (
         <div className="card">
-          <h3 style={{ color: 'var(--text-primary)', marginBottom: '12px', fontSize: '15px' }}>Recent Moods</h3>
+          <h3 style={{ color: 'var(--text-primary)', marginBottom: '12px', fontSize: '15px' }}>{t('tracker.recentMoods')}</h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {recent.map(log => {
-              const moodData = MOODS.find(m => m.label === log.mood);
+              const moodKey = normalizeMoodKey(log.mood);
               return (
-                <div key={log.date} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '20px', background: `${moodData?.color || '#ccc'}22`, fontSize: '13px' }}>
-                  <span>{moodData?.emoji}</span>
+                <div key={log.date} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '20px', background: `${MOOD_COLORS[moodKey] || '#ccc'}22`, fontSize: '13px' }}>
+                  <span>{MOOD_EMOJIS[moodKey]}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>{formatDateShort(log.date)}</span>
                 </div>
               );
@@ -323,7 +377,8 @@ function MoodLog() {
 }
 
 // ─── Metabolic Log ────────────────────────────
-function MetabolicLog() {
+function MetabolicLog({ insights }) {
+  const { t } = useTranslation();
   const { metabolicLogs, setMetabolicLogs } = useGlobal();
   const [form, setForm] = useState({ energy: 3, hunger: 3, cravings: false, brainFog: false });
   const [saved, setSaved] = useState(false);
@@ -342,23 +397,29 @@ function MetabolicLog() {
 
   return (
     <div className="space-y-4 animate-fade-in">
+      <TrackerInsightsCard
+        insights={insights.correlations}
+        title={t('tracker.insights.correlationTitle')}
+        emptyMessage={t('tracker.insights.emptyCorrelation')}
+      />
+
       <div className="card space-y-4">
         <h3 style={{ color: 'var(--text-primary)' }}>Today's Metabolic Check-in</h3>
 
         <div>
           <label style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>⚡ Energy: {form.energy}/5</label>
-          <input type="range" min="1" max="5" value={form.energy} onChange={e => setForm(f => ({ ...f, energy: parseInt(e.target.value) }))} style={{ width: '100%', accentColor: 'var(--violet-500)' }} />
+          <input type="range" min="1" max="5" value={form.energy} onChange={e => setForm(f => ({ ...f, energy: parseInt(e.target.value) }))} style={{ width: '100%', accentColor: 'var(--lavender-500)' }} />
         </div>
 
         <div>
           <label style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'block', marginBottom: '8px' }}>🍽️ Hunger: {form.hunger}/5</label>
-          <input type="range" min="1" max="5" value={form.hunger} onChange={e => setForm(f => ({ ...f, hunger: parseInt(e.target.value) }))} style={{ width: '100%', accentColor: 'var(--violet-500)' }} />
+          <input type="range" min="1" max="5" value={form.hunger} onChange={e => setForm(f => ({ ...f, hunger: parseInt(e.target.value) }))} style={{ width: '100%', accentColor: 'var(--lavender-500)' }} />
         </div>
 
         <div className="flex gap-4">
           {[{ key: 'cravings', label: '🍬 Sugar cravings?' }, { key: 'brainFog', label: '🌫️ Brain fog?' }].map(({ key, label }) => (
             <button key={key} id={`metabolic-${key}`} onClick={() => setForm(f => ({ ...f, [key]: !f[key] }))}
-              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: `1.5px solid ${form[key] ? 'var(--violet-500)' : 'var(--border)'}`, background: form[key] ? 'var(--violet-100)' : 'var(--bg-surface)', color: form[key] ? 'var(--violet-500)' : 'var(--text-secondary)', fontSize: '13px', fontWeight: '500', cursor: 'pointer', transition: 'all 0.15s' }}>
+              style={{ flex: 1, padding: '10px', borderRadius: '10px', border: `1.5px solid ${form[key] ? 'var(--lavender-500)' : 'var(--border)'}`, background: form[key] ? 'var(--lavender-100)' : 'var(--bg-surface)', color: form[key] ? 'var(--lavender-500)' : 'var(--text-secondary)', fontSize: '13px', fontWeight: '500', cursor: 'pointer', transition: 'all 0.15s' }}>
               {label}
             </button>
           ))}
@@ -373,8 +434,8 @@ function MetabolicLog() {
             Your average energy this week: <strong style={{ color: 'var(--text-primary)' }}>{avgEnergy}/5</strong>
           </p>
           {parseFloat(avgEnergy) <= 2.5 && (
-            <p style={{ fontSize: '13px', color: 'var(--risk-moderate-text)', marginTop: '8px' }}>
-              💡 Your energy is low this week — a common PMOS pattern, especially before your period.
+            <p style={{ fontSize: '13px', color: 'var(--notice-warning-text)', marginTop: '8px' }}>
+              {t('tracker.lowEnergyTip')}
             </p>
           )}
         </div>
@@ -385,26 +446,33 @@ function MetabolicLog() {
 
 // ─── Main TrackerTab ──────────────────────────
 export default function TrackerTab() {
+  const { t } = useTranslation();
   const [activeModule, setActiveModule] = useState('Period');
+  const insights = useTrackerInsights();
 
   return (
     <div className="content-area">
-      <div className="scroll-pills pt-2 pb-3">
-        {TABS.map(t => (
-          <button key={t} id={`tracker-tab-${t}`} onClick={() => setActiveModule(t)}
-            style={{ padding: '8px 18px', borderRadius: '20px', whiteSpace: 'nowrap', fontSize: '14px', fontWeight: activeModule === t ? '600' : '400', cursor: 'pointer', border: `1.5px solid ${activeModule === t ? 'var(--violet-500)' : 'var(--border)'}`, background: activeModule === t ? 'var(--violet-100)' : 'var(--bg-surface)', color: activeModule === t ? 'var(--violet-500)' : 'var(--text-secondary)', transition: 'all 0.15s', flexShrink: 0 }}>
-            {t}
-          </button>
-        ))}
-      </div>
+      <FadeUp>
+        <div className="scroll-pills pt-1 pb-4">
+          {TRACKER_TABS.map(({ id, labelKey }) => (
+            <TabPill key={id} id={`tracker-tab-${id}`} active={activeModule === id} onClick={() => setActiveModule(id)}>
+              {t(labelKey)}
+            </TabPill>
+          ))}
+        </div>
+      </FadeUp>
 
-      <div className="px-5 pb-4">
+      <FadeUp>
         {activeModule === 'Period'   && <PeriodLog />}
         {activeModule === 'Sleep'    && <SleepLog />}
         {activeModule === 'Weight'   && <WeightLog />}
-        {activeModule === 'Mood'     && <MoodLog />}
-        {activeModule === 'Metabolic' && <MetabolicLog />}
-      </div>
+        {activeModule === 'Mood'     && <MoodLog insights={insights} />}
+        {activeModule === 'Metabolic' && <MetabolicLog insights={insights} />}
+      </FadeUp>
+
+      <FadeUp>
+        <Disclaimer />
+      </FadeUp>
     </div>
   );
 }
