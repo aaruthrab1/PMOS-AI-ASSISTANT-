@@ -6,7 +6,6 @@ import { generateDoctorReport } from '../../utils/pdfGenerator.js';
 import { formatDate, predictNextPeriod, getDaysSinceLastPeriod, today } from '../../utils/dateUtils.js';
 import { MYTHS } from '../../constants/myths.js';
 import { Disclaimer } from '../shared/Disclaimer.jsx';
-import { Card } from '../shared/Card.jsx';
 import { RefreshCw, ArrowRight, FileText } from 'lucide-react';
 
 // ===== RISK CARD =====
@@ -342,7 +341,6 @@ function MythOfDay() {
 
 // ===== MYTH SWIPE CARDS =====
 function MythSwipeCards() {
-  const { mythScores, setMythScores } = useGlobal();
   const [current, setCurrent] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [completed, setCompleted] = useState(false);
